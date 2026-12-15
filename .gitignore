@@ -14,3 +14,6 @@ marcas/.cuadros/
 # privado
 .env*
 .claude/settings.local.json
+# noticiero: base de datos, respaldos y videos generados
+datos/
+videos/noticia-*/

@@ -471,7 +471,7 @@ class Escena:
                     if animo in ('triste', 'cansado'):
                         with self.recorte(skia.Path().addOval(skia.Rect.MakeLTRB(ex - 22, -24, ex + 22, 28))):
                             self.rect(ex - 24, -30, 48, 30, oscuro(piel, .12), luz=False)
-                ceja = {'feliz': (-40, -38), 'sorpresa': (-58, -56), 'serio': (-26, -38), 'dormido': (-30, -26)}.get(animo, (-42, -28))
+                ceja = {'feliz': (-40, -38), 'sorpresa': (-58, -56), 'serio': (-26, -38), 'neutro': (-36, -35), 'dormido': (-30, -26)}.get(animo, (-42, -28))
                 self.trazo(curva([(ex - s * 18, ceja[0]), (ex, min(ceja) - 5), (ex + s * 20, ceja[1])]), pelo, 10)
                 self.circulo(s * 62, 40, 17, '#ff6f7d', alfa=.28, luz=False)
             if habla > .15:
@@ -482,7 +482,7 @@ class Escena:
                 self.elipse(m, 62, 15, 20, '#5a1526', luz=False)
             elif animo == 'dormido':
                 self.elipse(m, 60, 11, 8 + 3 * math.sin(self.t * 2), '#5a1526', luz=False)
-            elif animo == 'serio':
+            elif animo in ('serio', 'neutro'):
                 self.trazo([(m - 22, 58), (m + 22, 58)], tinta, 8)
             else:
                 self.trazo(arco(m, 74, 28, 20, 200, 140), tinta, 8)

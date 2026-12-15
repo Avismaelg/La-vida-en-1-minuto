@@ -1,7 +1,9 @@
-# AviTech Studio AI · v0.4
+# AviTech Studio AI · v0.5
 Estudio local para crear videos verticales 2D con marca propia, pensado para equipos modestos. El código es modificable: `motor.py` dibuja y exporta, `studio.py` es el servidor y `web/index.html` el editor.
 
-## Dos formas de crear
+## Tres formas de crear
+**0. Noticiero (nuevo).** Ejecuta `noticiero.bat`: recopila noticias dominicanas reales, las verifica con citas, escribe el guion y produce un video vertical de Pulso RD que queda pendiente de tu aprobación. No publica por su cuenta. Empieza por el [manual](docs/MANUAL-NOTICIERO.md); la arquitectura está en [NEWS-ENGINE](docs/NEWS-ENGINE.md) y lo hecho y lo pendiente en [ESTADO](docs/ESTADO.md).
+
 **1. Escribir un tema y recibir un reel dibujado.** Abre esta carpeta en Claude Code y escribe, por ejemplo, `/video por qué bostezamos`. Claude investiga, te muestra el guion y, cuando lo apruebas, pone la voz, dibuja cada escena, añade subtítulos palabra por palabra y efectos, y deja en `videos/<tema>/salida/` el video 1080x1920, la portada y los textos para publicar. Para corregir: «en la escena 4 haz más grande la llave». 
 
 Hay dos estilos: **ilustrado** (ejemplo: [`cafe-y-sueno`](https://github.com/Avismaelg/Avitechstudio/tree/main/videos/cafe-y-sueno)) y **datos neón** (ejemplo: [`trampa-tarjeta`](https://github.com/Avismaelg/Avitechstudio/tree/main/videos/trampa-tarjeta)). Pídelo en la misma frase: `/video en neón, cuánto cuesta pagar a cuotas`.

@@ -1,19 +1,20 @@
 """AviTech Studio AI: servidor local del editor y línea de comandos. El motor de video está en motor.py."""
-import argparse, hashlib, io, json, re, sys, threading, unicodedata, uuid, webbrowser
+import argparse, hashlib, io, json, os, re, sys, threading, unicodedata, uuid, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 from PIL import Image
 import motor
+from noticias import api as noticias
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / 'outputs'
 SAMPLE = ROOT / 'projects' / 'mis-cheles.json'
-PUERTO = 8765
+PUERTO = int(os.environ.get('AVITECH_PUERTO', 8765))
 MAX_MEDIA = 60 * 1024 * 1024
 JOBS = {}
 CERROJO = threading.Lock()
-TIPOS = {'.mp4': 'video/mp4', '.srt': 'application/x-subrip', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
+TIPOS = {'.mp4': 'video/mp4', '.srt': 'application/x-subrip', '.vtt': 'text/vtt; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.md': 'text/plain; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
          '.webp': 'image/webp', '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.m4a': 'audio/mp4', '.aac': 'audio/aac', '.ogg': 'audio/ogg',
          '.opus': 'audio/ogg', '.webm': 'audio/webm', '.flac': 'audio/flac'}
 
@@ -162,6 +163,10 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(SAMPLE.read_bytes())
             if path.startswith('/api/job/'):
                 return self.send(JOBS.get(path.split('/')[-1], {'status': 'error', 'error': 'La exportación ya no existe.'}))
+            if path == '/noticias':
+                return self.send(noticias.PAGINA.read_bytes(), 'text/html; charset=utf-8')
+            if path.startswith('/api/noticias/'):
+                return self.noticias(path)
             m = re.fullmatch(r'/(outputs|media)/([A-Za-z0-9_-]+\.[a-z0-9]{2,5})', path)
             if m:
                 f = (OUT if m[1] == 'outputs' else motor.MEDIA) / m[2]
@@ -171,19 +176,34 @@ class Handler(BaseHTTPRequestHandler):
         except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
             pass
 
+    def noticias(self, path):
+        q = {k: v[0] for k, v in parse_qs(urlparse(self.path).query).items()}
+        try:
+            r = noticias.get(path.split('/')[-1], q)
+        except (KeyError, FileNotFoundError):
+            return self.send({'error': 'No encontrado'}, status=404)
+        except (ValueError, RuntimeError) as e:
+            return self.send({'error': str(e)}, status=400)
+        if isinstance(r, Path):
+            return self.archivo(r)
+        return self.send(*r) if isinstance(r, tuple) else self.send(r)
+
     def do_POST(self):
         try:
             if not self.local():
                 return self.send({'error': 'Origen no permitido'}, status=403)
             url = urlparse(self.path)
             size = int(self.headers.get('Content-Length', '0'))
-            if size > (MAX_MEDIA if url.path == '/api/media' else 150000):
+            if size > (MAX_MEDIA if url.path == '/api/media' else 3000000 if url.path.startswith('/api/noticias/') else 150000):
                 self.close_connection = True
                 return self.send({'error': 'El archivo supera el límite de 60 MB.' if url.path == '/api/media' else 'Solicitud demasiado grande'}, status=413)
             cuerpo = self.rfile.read(size)
             if url.path == '/api/media':
                 return self.send(guardar_media(parse_qs(url.query).get('name', [''])[0], cuerpo))
             data = json.loads(cuerpo)
+            if url.path.startswith('/api/noticias/') and url.path.split('/')[-1] in noticias.HACER:
+                r = noticias.post(url.path.split('/')[-1], data)
+                return self.send(*r) if isinstance(r, tuple) else self.send(r)
             if url.path == '/api/template':
                 return self.send(template(str(data['brand']), str(data['idea'])))
             if url.path == '/api/preview':
@@ -210,6 +230,7 @@ if __name__ == '__main__':
     parser.add_argument('--width', type=int, default=720)
     parser.add_argument('--fps', type=int, default=24)
     parser.add_argument('--no-browser', action='store_true')
+    parser.add_argument('--noticias', action='store_true', help='abre el panel del noticiero')
     a = parser.parse_args()
     OUT.mkdir(exist_ok=True)
     motor.MEDIA.mkdir(exist_ok=True)
@@ -220,14 +241,16 @@ if __name__ == '__main__':
         print('\n' + str(dest))
     else:
         url = f'http://127.0.0.1:{PUERTO}'
+        abrir = url + ('/noticias' if a.noticias else '')
         try:
             server = Servidor(('127.0.0.1', PUERTO), Handler)
         except OSError:
             print(f'AviTech Studio AI ya está abierto en {url} (o el puerto {PUERTO} está ocupado).')
             if not a.no_browser:
-                webbrowser.open(url)
+                webbrowser.open(abrir)
             sys.exit(1)
-        print(f'AviTech Studio AI: {url}\nDeja esta ventana abierta mientras lo uses.')
+        noticias.iniciar()
+        print(f'AviTech Studio AI: {url}\nNoticiero: {url}/noticias\nDeja esta ventana abierta mientras lo uses.')
         if not a.no_browser:
-            webbrowser.open(url)
+            webbrowser.open(abrir)
         server.serve_forever()

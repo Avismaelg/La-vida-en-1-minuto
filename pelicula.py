@@ -3,7 +3,7 @@
   python pelicula.py <tema> --voz          genera la voz y muestra cuándo se dice cada palabra
   python pelicula.py <tema> --hoja         hoja de contacto (3 cuadros por escena) para revisar el dibujo
   python pelicula.py <tema> --escena 3     video rápido de una sola escena
-  python pelicula.py <tema> --final        video 1080x1920, portada, SRT
+  python pelicula.py <tema> --final        video 1080x1920, portada, SRT (con --ancho 540 o 720 exporta más rápido)
 
 Salidas en videos/<tema>/salida/. El formato del guion está en CLAUDE.md.
 """
@@ -478,6 +478,8 @@ def main():
     m.add_argument('--hoja', action='store_true')
     m.add_argument('--escena', type=int)
     m.add_argument('--final', action='store_true')
+    ap.add_argument('--ancho', type=int, choices=(540, 720, 1080), default=W, help='solo con --final')
+    ap.add_argument('--fps', type=int, choices=(24, 30), default=30, help='solo con --final')
     a = ap.parse_args()
     dir_, g = leer(a.tema)
     (dir_ / 'salida').mkdir(exist_ok=True)
@@ -498,7 +500,7 @@ def main():
             raise ValueError('Esa escena no existe.')
         print(exportar(dir_, g, mod, plan, pcm, env, 540, 24, a.escena - 1))
     else:
-        print(exportar(dir_, g, mod, plan, pcm, env))
+        print(exportar(dir_, g, mod, plan, pcm, env, a.ancho, a.fps))
         srt(plan, dir_ / 'salida' / 'video.srt')
         print(portada(dir_, mod, plan) or 'Sin portada: falta la función portada(e) en escenas.py')
 

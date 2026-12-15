@@ -1,9 +1,10 @@
 # AviTech Studio AI
 
-Estudio local de videos verticales. Responder en español. Dos formas de trabajar:
+Estudio local de videos verticales. Responder en español. Tres formas de trabajar:
 
 1. **Videos dibujados a medida (por chat):** skill `video`. Motor: `lienzo.py` (dibujo con Skia), `neon.py` (estilo de datos) y `pelicula.py` (voz, tiempos, efectos, subtítulos y exportación). Cada video vive en `videos/<tema>/`.
 2. **Editor de anuncios con plantillas:** `iniciar.bat` → http://127.0.0.1:8765. Archivos: `studio.py` (servidor), `motor.py` (dibujo con Pillow, voz, mezcla) y `web/index.html`. `pelicula.py` reutiliza la voz y la mezcla de `motor.py`: si cambias una, prueba las dos.
+3. **Noticiero (Pulso RD):** `noticiero.bat` → http://127.0.0.1:8765/noticias. Código en `noticias/`, panel en `web/noticias.html`, arquitectura en `docs/NEWS-ENGINE.md`. Por consola: `python -m noticias lista | actualizar | producir N`.
 
 Python: `.venv\Scripts\python.exe` (no el del sistema).
 
@@ -31,6 +32,13 @@ Python: `.venv\Scripts\python.exe` (no el del sistema).
 - `entra`: `zoom`, `barrido`, `fundido` o `corte`.
 - `sonido`: `pop`, `ding`, `golpe`, `barrido`, `tic`, `chispa`, `baja`, `latido`, `tension`. `en` es una palabra de esa escena o un segundo.
 - `musica`: nombre de un archivo de `media/`. Solo música con licencia.
+
+## Reglas del noticiero
+- Toda afirmación del guion sale de una cita literal guardada. No relajes esas comprobaciones para que pase un guion.
+- Nunca apruebes ni marques como publicado un video: lo hace el usuario en el panel.
+- Respeta robots.txt; no actives fuentes desactivadas sin leer su nota.
+- `datos/` y `videos/noticia-*/` no van a git. Si cambias el esquema, añade una migración; no edites la existente.
+- Pruebas: `.venv\Scripts\python.exe -m unittest discover -s tests` (sin internet ni consultas de IA).
 
 ## Detalles que conviene saber
 - El dibujo usa la tarjeta gráfica (OpenGL). Sin ella funciona, pero unas 30 veces más lento. `AVITECH_SIN_GPU=1` la desactiva.

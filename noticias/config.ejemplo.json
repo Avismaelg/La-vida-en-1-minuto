@@ -1,0 +1,17 @@
+{
+  "marca": "pulso-rd",
+  "ia": {
+    "proveedor": "claude",
+    "modelo": "sonnet",
+    "max_llamadas_dia": 60,
+    "espera_segundos": 240,
+    "url": "",
+    "variable_clave": ""
+  },
+  "pesos": {"impacto": 25, "relevancia": 20, "actualidad": 15, "interes": 15, "confiabilidad": 15, "audiovisual": 10},
+  "recoleccion": {"dias_maximos": 4, "pausa_por_sitio": 2.0, "max_por_fuente": 60},
+  "editorial": {"categorias_prioritarias": [], "puntuacion_minima": 45},
+  "produccion": {"formato": "individual", "calidad": "estandar", "videos_diarios": 2, "presentador": "yari", "musica": ""},
+  "automatizacion": {"activa": false, "recuperar_horas": 6, "reintentos": 2},
+  "pronuncia": {"INDOMET": "Indomét", "Indotel": "Indotél", "RD": "erredé", "EDES": "édes"}
+}
