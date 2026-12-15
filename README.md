@@ -4,11 +4,11 @@ Estudio local para crear videos verticales 2D con marca propia, pensado para equ
 ## Dos formas de crear
 **1. Escribir un tema y recibir un reel dibujado.** Abre esta carpeta en Claude Code y escribe, por ejemplo, `/video por qué bostezamos`. Claude investiga, te muestra el guion y, cuando lo apruebas, pone la voz, dibuja cada escena, añade subtítulos palabra por palabra y efectos, y deja en `videos/<tema>/salida/` el video 1080x1920, la portada y los textos para publicar. Para corregir: «en la escena 4 haz más grande la llave». 
 
-Hay dos estilos: **ilustrado** (ejemplo: `videos/cafe-y-sueno/`) y **datos neón** (ejemplo: `videos/trampa-tarjeta/`). Pídelo en la misma frase: `/video en neón, cuánto cuesta pagar a cuotas`.
+Hay dos estilos: **ilustrado** (ejemplo: [`cafe-y-sueno`](https://github.com/Avismaelg/Avitechstudio/tree/main/videos/cafe-y-sueno)) y **datos neón** (ejemplo: [`trampa-tarjeta`](https://github.com/Avismaelg/Avitechstudio/tree/main/videos/trampa-tarjeta)). Pídelo en la misma frase: `/video en neón, cuánto cuesta pagar a cuotas`.
 
-También sirve para **mini historias que terminan promocionando una marca**: `videos/el-ladron/`, `videos/me-debe-dinero/`, `videos/yo-del-futuro/` y `videos/el-gimnasio/`. Los personajes están en `reparto.py` y la marca en `marcas/`.
+También sirve para **mini historias que terminan promocionando una marca**: [`el-ladron`](https://github.com/Avismaelg/Avitechstudio/tree/main/videos/el-ladron), [`me-debe-dinero`](https://github.com/Avismaelg/Avitechstudio/tree/main/videos/me-debe-dinero), [`yo-del-futuro`](https://github.com/Avismaelg/Avitechstudio/tree/main/videos/yo-del-futuro) y [`el-gimnasio`](https://github.com/Avismaelg/Avitechstudio/tree/main/videos/el-gimnasio). Los personajes están en `reparto.py` y la marca en `marcas/`.
 
-Este repositorio guarda los guiones y los dibujos, no los videos terminados. Para volver a crear uno: `.venv\Scripts\python.exe pelicula.py el-ladron --final` (tarda un par de minutos y necesita internet para la voz).
+Este repositorio guarda los guiones y los dibujos, no los videos terminados. Todavía no hay ninguno: cada video nuevo irá en `videos/<tema>/`. Para exportarlo: `.venv\Scripts\python.exe pelicula.py <tema> --final` (tarda un par de minutos y necesita internet para la voz).
 
 **2. Editor de anuncios con plantillas.** Para promocionar una marca con su logo, capturas, tu voz y música. Es lo que explica el resto de este documento.
 

@@ -5,13 +5,13 @@ description: Crea un reel vertical animado y dibujado a medida a partir de un te
 
 # De un tema a un reel terminado
 
-Todo se responde en español. Usa siempre `.venv\Scripts\python.exe`. Lee `lienzo.py` para conocer las herramientas de dibujo y el ejemplo del estilo que toque, entero, antes de empezar.
+Todo se responde en español. Usa siempre `.venv\Scripts\python.exe`. Lee `lienzo.py` para conocer las herramientas de dibujo y el ejemplo del estilo que toque, entero, antes de empezar. Los ejemplos están en el repositorio Avitechstudio (en este equipo, `C:\Users\User\AviTech-Studio-AI\videos\`), no en este.
 
 | Estilo | Para qué | Herramientas | Ejemplo |
 |---|---|---|---|
-| Ilustrado | ciencia, cuerpo, curiosidades, historias | `lienzo.py` | `videos/cafe-y-sueno/` |
-| Datos Neón | dinero, negocios, estadísticas, comparaciones | `lienzo.py` + `neon.py` | `videos/trampa-tarjeta/` |
-| Mini historia con marca | anuncios de Mis Cheles con humor y giro final | `reparto.py` + `marcas/` | `videos/me-debe-dinero/` |
+| Ilustrado | ciencia, cuerpo, curiosidades, historias | `lienzo.py` | [`cafe-y-sueno`](https://github.com/Avismaelg/Avitechstudio/tree/main/videos/cafe-y-sueno) |
+| Datos Neón | dinero, negocios, estadísticas, comparaciones | `lienzo.py` + `neon.py` | [`trampa-tarjeta`](https://github.com/Avismaelg/Avitechstudio/tree/main/videos/trampa-tarjeta) |
+| Mini historia con marca | anuncios de Mis Cheles con humor y giro final | `reparto.py` + `marcas/` | [`me-debe-dinero`](https://github.com/Avismaelg/Avitechstudio/tree/main/videos/me-debe-dinero) |
 
 Si la persona no dice el estilo, recomienda uno según el tema cuando le muestres el guion.
 
